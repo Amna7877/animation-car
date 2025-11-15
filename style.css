@@ -1,0 +1,133 @@
+* {
+  margin: 0;
+  padding: 0;
+}
+
+.city {
+  height: 100vh;
+  width: 100%;
+  background-image: url(asset/sun-cloud.jpg);
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  overflow-x: hidden;
+}
+.road {
+  height: 400px;
+  width: 500%;
+  display: block;
+  background-image: url(asset/road.png);
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  z-index: 1;
+  animation: moveRoad 5s linear infinite;
+  background-repeat: repeat-x;
+  background-size: 100% 100%;
+}
+
+@keyframes moveRoad {
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.building {
+  height: 300px;
+  width: 500%;
+  background-image: url(asset/building.png);
+  bottom: 200px;
+  left: 0;
+  right: 0;
+  display: block;
+  z-index: 1;
+  background-repeat: repeat-x;
+  animation: buildingMove 20s linear infinite;
+  position: absolute;
+  background-size: auto 100%;
+}
+
+@keyframes buildingMove {
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.car {
+  width: 400px;
+  left: 50%;
+  bottom: 100px;
+  transform: translateX(-50%);
+  position: absolute;
+  z-index: 3;
+}
+
+.car-img {
+  width: 100%;
+  animation: carMove 1s linear infinite;
+}
+
+@keyframes carMove {
+  100%,
+  0% {
+    transform: translateY(-1px);
+  }
+  50% {
+    transform: translateY(1px);
+  }
+}
+
+.front-wheel,
+.back-wheel {
+  width: 72px;
+  height: 72px;
+  position: absolute;
+  animation: wheelRotate 1s linear infinite;
+}
+.front-wheel {
+  bottom: -2px;
+  left: 48px;
+}
+.back-wheel {
+  bottom: -5px;
+  right: 38px;
+}
+@keyframes wheelRotate {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 900px) {
+
+.car {
+    width: 260px;
+    bottom: 70px;
+  }
+
+.front-wheel,
+.back-wheel {
+    width: 50px;
+    height: 50px;
+  }
+
+.front-wheel {
+    left: 31px;
+    bottom: -2px;
+  }
+
+.back-wheel {
+    right: 26px;
+    bottom: -4px;
+  }
+
+.building {
+    height: 220px;
+    bottom: 150px;
+  }
+
+.road {
+    height: 280px;
+  }
+}
